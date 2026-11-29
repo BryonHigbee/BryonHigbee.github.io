@@ -1,12 +1,37 @@
-# MYTHOS 2 — AI-generated tabletop cinema
-No campaign worlds, scripted story fallbacks, character sprites or genre templates. AI is required to generate original world lore, characters, consequences, vector geometry and motion tracks every turn. The renderer accepts bounded data, not executable AI code.
+# NCM Research Lab — v0.1
 
-## Free AI
-- WebLLM Qwen2.5 7B, loaded on demand in a WebGPU browser with requested 8K context. Multi-GB first download, GPU and storage required. No API fees. Model speed and quality vary.
-- OpenRouter free router: requires a personal API key; quotas apply. Campaign context is sent to the provider.
-- Custom chat completions server with JSON mode, CORS and sufficient output length. For Ollama set OLLAMA_ORIGINS=https://bryonhigbee.github.io. Browser local-network restrictions may require serving site locally.
-- Generation failure preserves last scene; no templates. One schema correction retry.
-## Discord
-Audience window follows the host via BroadcastChannel in the same browser profile. Share that window in Discord. No automatic call transcription or remote multiplayer. Browser narration and optional sound effects.
-## Scope
-AI-authored vector cinema, not photorealistic text-to-video or full 3D. AI generates a scene description before its live animation plays. No speed or art fidelity guarantees. Old saves remain but are incompatible with v2. Keys are in session memory. Node tests: node test.js.
+An experimental no-LLM knowledge system with instant record acquisition, exact Q/A recall, extractive retrieval, arithmetic and bounded is-a deductions. This is **not** a trained general chat NCM, AGI or human-level model. No cloud model or LLM fallback is used. Upstream Next-Concept Modeling is a neural language model; its released XSum checkpoint only summarizes.
+
+## Use now
+
+GitHub Pages serves a small browser-only demo at https://bryonhigbee.github.io/ if Pages is enabled for main/root. Data stays in browser local storage (1 MB cap); browser demo is not meant for private sensitive data or 200 GB imports. Clear site data to reset stored knowledge. Demo notes are illustrative. Exact Q/A matches are stored answers, not novel reasoning.
+
+## Local runtime (Node.js 22.13+ with SQLite)
+
+```
+git clone https://github.com/BryonHigbee/BryonHigbee.github.io.git
+cd BryonHigbee.github.io
+node test.mjs
+node server.mjs ingest sample.jsonl
+node server.mjs serve
+```
+
+Open http://127.0.0.1:8765. For 200 GB, run `node server.mjs ingest "D:\\datasets"` (or your folder) before/during server use. Set NCM_DB to a database on your large SSD. Use only authorized data and never commit it. The index uses SQLite FTS5/BM25 with SHA-256 normalized exact chunk deduplication, batched transactions, WAL and streaming file iteration. Existing imports can be re-run; this is deduplication, not a file-offset resume. Supported files: TXT, Markdown and JSONL with text/content, question/answer or instruction/input/output fields. Parquet, PDFs, compressed files, fuzzy deduplication, multilingual semantic embeddings and arbitrary reasoning are not implemented. Long individual input lines can use more memory. Source locations are local paths; keep the server on loopback. Database can exceed source size; provision ample SSD space and benchmark a representative subset first.
+
+## Real NCM adapter (optional, CUDA required)
+
+Install upstream in a separate directory using the inspected revision:
+```
+git clone https://github.com/HazyResearch/ncm.git
+cd ncm
+git checkout af2cf6f63d4b4a1f8b0906a16388d6753f240992
+python -m pip install -r requirements.txt
+hf download hazyresearch/ncm-checkpoints --include "xsum/*" --local-dir artifacts
+```
+Set NCM_ROOT to the absolute upstream checkout directory, NCM_PYTHON to that environment's Python executable if needed, then start the local runtime. Enter /summarize followed by text in the chat. A persistent subprocess runs the upstream Generator on actual XSum checkpoints; defaults BF16, optional NCM_PRECISION=fp32. XSum uses a 512-token input and 48-token output architecture. Long input is truncated. This adapter is experimental and has not been GPU-tested. No arbitrary chat instruction-following is claimed. Source: https://github.com/HazyResearch/ncm and https://arxiv.org/abs/2610.14162.
+
+## Four-day experiment
+
+Day 1: validate data licensing, convert to supported records, measure SSD/index throughput and start ingestion. Day 2: measure retrieval and held-out Q/A, add a semantic index if needed. Day 3: explore frozen NCM codec + retrieved concept memory, train a small conditional adapter on a strictly separated subset if feasible. Day 4: evaluate unseen reasoning, long-form generation, latency and memory; compare to a local LLM baseline with identical prompts and no benchmark leakage. Do not equate retrieval speed with training speed. No human-level claim unless independent evaluations justify it.
+
+Current checks: nine core assertions cover arithmetic, safe parser, Q/A, retrieval, deduction, abstention and immediate updates. No 200 GB dataset, CUDA benchmark or human-level evaluation has been run. The static web interface cannot run the Python model on GitHub Pages.

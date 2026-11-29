@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {createEngine} from './engine.mjs';
+const e=createEngine(), rows=[{text:'Q: What is cobalt?\nA: Cobalt is a chemical element.',source:'fixture'},{text:'robin is a bird.',source:'fixture'},{text:'bird is an animal.',source:'fixture'},{text:'Mars has two moons.',source:'fixture'}];
+const lookup=(w,k)=>e.memoryLookup(rows,w,k);
+assert.equal(e.answer('calculate (2+3)*7',lookup).text,'35');
+assert.equal(e.arithmetic('2+3*4'),'14');
+assert.equal(e.arithmetic('1/0'),null);
+assert.equal(e.arithmetic('2+globalThis'),null);
+assert.equal(e.answer('What is cobalt?',lookup).mode,'stored answer');
+assert.equal(e.answer('Is robin an animal?',lookup).mode,'deduction');
+assert.equal(e.answer('How many moons does Mars have?',lookup).mode,'retrieval');
+assert.equal(e.answer('Who invented the zorfblax?',lookup).mode,'abstain');
+rows.push({text:'Q: What is zephyr?\nA: A gentle wind.',source:'new'});
+assert.equal(e.answer('What is zephyr?',lookup).text,'A gentle wind.');
+console.log('9 core assertions passed');
