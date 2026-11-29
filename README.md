@@ -1,6 +1,6 @@
-# NCM Research Lab — v0.1
+# NCM Research Lab — v0.2
 
-An experimental no-LLM knowledge system with instant record acquisition, exact Q/A recall, extractive retrieval, arithmetic and bounded is-a deductions. This is **not** a trained general chat NCM, AGI or human-level model. No cloud model or LLM fallback is used. Upstream Next-Concept Modeling is a neural language model; its released XSum checkpoint only summarizes.
+An experimental no-LLM knowledge system with instant record acquisition, exact Q/A recall, extractive retrieval, arithmetic and bounded is-a deductions. This is **not** a trained general chat NCM, AGI or human-level model. No cloud model or automatic LLM fallback is used. The new optional local LLM baseline is disabled by default. Upstream Next-Concept Modeling is a neural language model; its released XSum checkpoint only summarizes.
 
 ## Use now
 
@@ -35,3 +35,16 @@ Set NCM_ROOT to the absolute upstream checkout directory, NCM_PYTHON to that env
 Day 1: validate data licensing, convert to supported records, measure SSD/index throughput and start ingestion. Day 2: measure retrieval and held-out Q/A, add a semantic index if needed. Day 3: explore frozen NCM codec + retrieved concept memory, train a small conditional adapter on a strictly separated subset if feasible. Day 4: evaluate unseen reasoning, long-form generation, latency and memory; compare to a local LLM baseline with identical prompts and no benchmark leakage. Do not equate retrieval speed with training speed. No human-level claim unless independent evaluations justify it.
 
 Current checks: nine core assertions cover arithmetic, safe parser, Q/A, retrieval, deduction, abstention and immediate updates. No 200 GB dataset, CUDA benchmark or human-level evaluation has been run. The static web interface cannot run the Python model on GitHub Pages.
+
+
+## Chat interface v0.2
+Chat history is stored on the device, with new conversations, export, delete, regeneration, text/code rendering, text attachments, and stop control. Research mode is explicitly limited and uses contextual retrieval for simple follow-ups, not open-ended reasoning. GitHub Pages is static; it cannot run the local model or server.
+
+To use genuine open-ended conversation today, **optionally** install Ollama locally and download a chat model that fits your hardware, e.g.:
+```powershell
+ollama pull qwen2.5:3b
+$env:NCM_CHAT_MODEL = "qwen2.5:3b"
+node server.mjs serve
+```
+Then open http://127.0.0.1:8765 and select Local chat. This is an explicitly labeled local LLM baseline, not NCM and not the final architecture. The browser sends conversation context to the loopback runtime, which retrieves relevant indexed records and streams Ollama output. No remote endpoint or automatic fallback. The existing no-LLM engine remains the default. An actual conversational NCM checkpoint is still missing; XSum is not one.
+Run `node test.mjs` and `node test_chat.mjs`. GPU, Ollama, browser and full server integration require local verification.

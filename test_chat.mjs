@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {boundedHistory,contextualQuestion,newConversation,titleFor,readNdjson} from './conversation.mjs';
+assert.deepEqual(boundedHistory([{role:'system',content:'bad'},{role:'user',content:'hello'}]),[{role:'user',content:'hello'}]);
+assert.equal(boundedHistory([{role:'user',content:'abcdef'}],3)[0].content,'def');
+assert.equal(boundedHistory(Array.from({length:40},()=>({role:'user',content:'x'}))).length,30);
+assert.equal(contextualQuestion('And why?',[{role:'user',content:'Explain NCM'}]),'Explain NCM And why?');
+assert.equal(contextualQuestion('What is a dog?',[{role:'user',content:'Explain NCM'}]),'What is a dog?');
+assert.equal(newConversation('a',0).messages.length,0);
+assert.equal(titleFor('  Hello   there  '),'Hello there');
+const enc=new TextEncoder(),stream=new ReadableStream({start(c){c.enqueue(enc.encode('{"delta":"hel'));c.enqueue(enc.encode('lo"}\n{"done":true}'));c.close()}});
+const result=[];for await(const x of readNdjson(stream))result.push(x);
+assert.deepEqual(result,[{delta:'hello'},{done:true}]);console.log('8 conversation assertions passed');
