@@ -1,37 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DiskAGI — Project Complete</title>
-<meta name="description" content="DiskAGI — This project is done. Thank you all for testing.">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#050b18">
-<link rel="icon" type="image/svg+xml" href="assets/diskncm-favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=9">
-</head>
-<body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/diskncm-mark.svg" width="30" height="30" alt=""><span>DiskAGI</span></a>
-  </div>
-</header>
-
-<main class="wrap" style="display:flex;align-items:center;justify-content:center;padding:64px 24px;">
-  <section class="card" style="max-width:640px;width:100%;text-align:center;padding:56px 36px;">
-    <h1 style="margin:0 0 24px;line-height:0;"><img src="assets/diskncm-logo.svg" width="420" height="118" alt="DiskAGI" style="width:min(380px,78vw);height:auto;filter:drop-shadow(0 0 20px rgba(96,165,250,0.28));"></h1>
-    <p class="tagline" style="margin:0 0 18px;">Project complete</p>
-    <p style="margin:0 auto;max-width:480px;font-size:22px;font-weight:600;color:var(--fg);line-height:1.45;">This project is done. Thank you all for testing.</p>
-    <p style="margin:14px auto 0;max-width:460px;font-size:15px;color:var(--muted);">Public builds, downloads and live status feeds have been retired.</p>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <span>&copy; 2026 DiskAGI</span>
-  </div>
-</footer>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101116"><title>MYTHOS — The living tabletop</title><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="app.js"></script></head>
+<body><header><a class="brand" href="./"><span class="mark">✦</span><span>MYTHOS<small>THE LIVING TABLETOP</small></span></a><div class="header-right"><span id="mode" class="pill">● LOCAL STORY ENGINE</span><button id="settings" class="quiet">⚙ AI connection</button><button id="display" class="primary">▣ Theater mode</button></div></header>
+<main><aside class="left"><div class="eyebrow">CAMPAIGN STUDIO</div><h2>Every world.<br>Every story.</h2><p class="muted">Describe a universe. Bring your party. Let the world respond.</p><label for="topic">World premise</label><textarea id="topic" rows="4" placeholder="A ruined empire beneath a crimson moon…">A dark fantasy expedition into an ancient forest where a forgotten kingdom is waking.</textarea><div class="presets"><button data-topic="A gothic fantasy kingdom, ruined castles, ancient magic and a blood moon">Dark fantasy</button><button data-topic="A neon cyberpunk city with rogue AIs, skyscrapers and rain">Cyberpunk</button><button data-topic="A science fiction space expedition to a mysterious alien planet">Space opera</button><button data-topic="A supernatural anime world of spiritual warriors and shadow monsters">Anime</button><button data-topic="A haunted Victorian mansion, fog and mysterious spirits">Horror</button><button data-topic="A pirate adventure across a stormy sea and lost islands">Pirates</button></div><label for="player">Player / character</label><input id="player" maxlength="60" placeholder="e.g. Kael the mage" value="The party"><label for="rules">Game style</label><select id="rules"><option>Story-first</option><option>D20 adventure</option><option>Horror survival</option><option>Freeform roleplay</option></select><button id="start" class="primary full">✦ Forge a world</button><div class="divider"></div><div class="eyebrow">PARTY TOOLS</div><div class="dice"><button data-die="4">D4</button><button data-die="6">D6</button><button data-die="8">D8</button><button data-die="12">D12</button><button data-die="20">D20</button><button data-die="100">D100</button></div><div id="roll" class="roll">Roll the dice</div><div class="tools"><button id="audio">♪ Ambience off</button><button id="voice">◉ Narration off</button><button id="save">↓ Export</button><button id="load">↑ Import</button><input hidden type="file" id="file" accept="application/json"></div><p class="muted tiny">Your campaign is saved on this browser. No account needed.</p></aside>
+<section class="center"><div class="stage-top"><div><div class="eyebrow">LIVE SCENE <span class="live-dot"></span></div><h1 id="location">The forgotten forest</h1></div><div class="stage-meta"><span id="weather">MIST · NIGHT</span><span id="turn">CHAPTER 01</span></div></div><div id="stage" class="stage"><canvas id="world" aria-label="Live animated campaign scene"></canvas><div class="vignette"></div><div class="stage-overlay"><span class="film-label">● REALTIME WORLD</span><button id="fullscreen" title="Fullscreen scene">⛶</button></div><div class="scene-caption"><span id="scene-tag">THE OPENING</span><p id="subtitle">Something stirs beyond the trees.</p></div><div class="scene-bottom"><span>PROCEDURAL CINEMA</span><span id="fps">LIVE</span></div></div><div class="transport"><button id="pause">Ⅱ Pause</button><button id="camera">◎ Change camera</button><button id="replay">↻ Replay effect</button><button id="popout">↗ Audience window</button></div><section class="action"><div class="eyebrow">DIRECT THE STORY</div><form id="action-form"><textarea id="action" rows="2" required maxlength="2000" placeholder="What does your party do? Describe an action, dialogue, or a world event…"></textarea><button class="primary" id="send">Continue <span>→</span></button></form><div id="choices" class="choices"></div><div id="status" role="status" class="tiny muted"></div></section></section>
+<aside class="right"><div class="right-head"><div class="eyebrow">THE CHRONICLE</div><span class="pill" id="count">0 EVENTS</span></div><div id="journal" role="log" aria-live="polite"></div><div class="divider"></div><div class="eyebrow">WORLD STATE</div><div id="worldstate"></div><div class="divider"></div><div class="eyebrow">CAST</div><div id="cast"></div></aside></main>
+<footer><span>MYTHOS / SESSION STUDIO</span><span>Designed for Discord • Share the theater window</span></footer>
+<dialog id="config"><form method="dialog"><div class="eyebrow">AI DIRECTOR</div><h2>Connect your game master</h2><p class="muted">The local engine is always available. For open-ended stories, connect an OpenAI-compatible server that allows requests from this website. Use a local or restricted key; keys remain in memory only.</p><label for="endpoint">Chat completions URL</label><input id="endpoint" placeholder="https://your-server/v1/chat/completions"><label for="model">Model ID</label><input id="model" placeholder="Your model name"><label for="key">API key (optional)</label><input id="key" type="password" autocomplete="off"><p class="tiny muted">GitHub Pages cannot keep server secrets. HTTPS and CORS must be supported by your provider. Browser narration and audio may not be captured by all Discord sharing modes.</p><div class="tools"><button value="cancel">Close</button><button type="button" id="disconnect">Use local engine</button><button type="button" id="connect" class="primary">Connect</button></div><p id="connection-status" role="status"></p></form></dialog>
+</body></html>
